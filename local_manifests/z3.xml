@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LineageOS 24.0 for the Sony Xperia Z3 (z3/leo). Copy to .repo/local_manifests/ after repo init -b lineage-24.0. -->
+<manifest>
+ <remote name="github" fetch="https://github.com/" />
+
+ <!-- this port: forks with the Z3 changes (outhud), branch lineage-24.0 -->
+ <project path="kernel/sony/msm8974" name="outhud/android_kernel_sony_msm8974" remote="github" revision="lineage-24.0" />
+ <project path="device/sony/msm8974-common" name="outhud/android_device_sony_msm8974-common" remote="github" revision="lineage-24.0" />
+ <project path="device/sony/shinano-common" name="outhud/android_device_sony_shinano-common" remote="github" revision="lineage-24.0" />
+ <project path="device/sony/z3" name="outhud/android_device_sony_z3" remote="github" revision="lineage-24.0" />
+
+ <!-- shinano/msm8974 trees and Sony blobs (marcogiannetta-pi), legacy Sony and CAF repos (LineageOS, LineageOS-UL) -->
+ <project path="vendor/sony" name="marcogiannetta-pi/android_vendor_sony_shinano-common" remote="github" revision="b0c4d3fd45c5cff0249db1ce89e8dfd879ffccd6" upstream="lineage-24.0" clone-depth="1" />
+ <project path="device/sony/common" name="LineageOS/android_device_sony_common" remote="github" revision="c5ec35885b267c94c5db9abef675f096a9e6b826" upstream="lineage-18.1" clone-depth="1" />
+ <project path="hardware/sony/thermanager" name="LineageOS/android_hardware_sony_thermanager" remote="github" revision="3fb6013a7f4aeb50b297acb57a1500c7cf22f68b" upstream="lineage-18.1" clone-depth="1" />
+ <project path="hardware/sony/timekeep" name="LineageOS/android_hardware_sony_timekeep" remote="github" revision="f6b29148a02ca400c65b9d32825ae75dc277462d" upstream="lineage-24.0" clone-depth="1" />
+ <project path="hardware/sony/macaddrsetup" name="LineageOS/android_hardware_sony_macaddrsetup" remote="github" revision="577d832b494426eb71a3ac387c5cf4c162d3e3f5" upstream="lineage-24.0" clone-depth="1" />
+ <project path="hardware/broadcom/fm" name="LineageOS/android_hardware_broadcom_fm" remote="github" revision="c7fa50b7b16d847cfbecdc315b21fdb968bffbe8" upstream="lineage-18.1" clone-depth="1" />
+ <project path="hardware/qcom-caf/msm8974/audio" name="LineageOS-UL/android_hardware_qcom_audio" remote="github" revision="46e4d3c9613bd54f564948f273949587ca7e8bb2" upstream="lineage-21.0-caf-msm8974" clone-depth="1" />
+ <project path="hardware/qcom-caf/msm8974/display" name="LineageOS-UL/android_hardware_qcom_display" remote="github" revision="3fe01df87a51401bcc8ab5b3259e81fecc83935a" upstream="lineage-21.0-caf-msm8974" clone-depth="1" />
+ <project path="hardware/qcom-caf/msm8974/media" name="LineageOS-UL/android_hardware_qcom_media" remote="github" revision="135fc12a60f1fb0c29b47ed56b40a8b42f9bbc10" upstream="lineage-21.0-caf-msm8974" clone-depth="1" />
+ <project path="device/qcom/sepolicy-legacy" name="LineageOS-UL/android_device_qcom_sepolicy" remote="github" revision="3fc6662b09bae2307a64cce5dca8e28ef43edc70" upstream="lineage-21.0-legacy" clone-depth="1" />
+ <!-- the 3.4 kernel builds with GCC 4.9, removed from LineageOS after 19.1 -->
+ <project path="prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9" name="LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9" remote="github" revision="111258a10e017f067b27e6cfcea7619d753f3309" upstream="lineage-19.1" clone-depth="1" />
+</manifest>

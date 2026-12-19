@@ -1,20 +1,5 @@
 [
   {
-    "datetime": 1797638708,
-    "type": "unofficial",
-    "version": "24.0",
-    "files": [
-      {
-        "filename": "lineage-24.0-20261219-UNOFFICIAL-z3.zip",
-        "sha256": "65963cb034bffbd6327bfc48eea8e081e73027986905825c4f1c07d1efe660e6",
-        "size": 869444839,
-        "os_sdk_level": 37,
-        "os_patch_level": "2026-12-01",
-        "url": "https://github.com/outhud/lineage-z3/releases/download/lineage-24.0-20261219-UNOFFICIAL-z3/lineage-24.0-20261219-UNOFFICIAL-z3.zip"
-      }
-    ]
-  },
-  {
     "datetime": 1797629618,
     "type": "unofficial",
     "version": "24.0",

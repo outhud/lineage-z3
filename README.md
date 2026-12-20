@@ -3,8 +3,9 @@
 Unofficial LineageOS 24.0 (Android 17) for the **Xperia Z3** (D6603 / D6653, codename `z3`, board `leo`):
 the 3.4 shinano kernel, SELinux enforcing, signed builds with updates through the LineageOS Updater.
 
-Downloads are on the [Releases](../../releases) page: the flashable zip, `boot.img` and `recovery.img`, each
-with a `.sha256` file.
+Tested on D6603. Feedback from D6653 owners is welcome.
+
+[Download the 20 December 2026 build](https://github.com/outhud/lineage-z3/releases/tag/lineage-24.0-20261220-UNOFFICIAL-z3) · [Kernel source for this build](https://github.com/outhud/android_kernel_sony_msm8974/tree/lineage-24.0-20261220-UNOFFICIAL-z3)
 
 ## Status
 **Works**
@@ -29,34 +30,39 @@ with a `.sha256` file.
 **Not yet tested** (the test unit has a broken LED, headphone jack and NFC antenna): the notification LED by eye,
 the 3.5 mm headset, FM radio, NFC, a GPS fix outdoors.
 
-## Install
-Before you start:
-- The phone must have been updated to Sony's **last firmware, 23.5.A.1.291**, before leaving stock: the modem and
-  bootloader firmware come from it.
-- You need an **unlocked bootloader**. Unlocking erases the DRM keys in the TA partition for good: back up TA first
-  if you may ever want them.
-- These steps erase all data on the phone.
+## Clean install
 
-1. Download the zip, `boot.img` and `recovery.img` from the same release, and check their SHA-256 sums.
-2. Turn the phone off, hold **Volume Up** and connect USB (blue LED: fastboot mode). Then:
-   ```
-   fastboot flash boot boot.img
-   fastboot flash FOTAKernel recovery.img
-   fastboot reboot
-   ```
-3. Right after `fastboot reboot`, **unplug the USB cable**. When the phone vibrates at the Sony logo, press and
-   **hold Volume Up** until the recovery menu appears. (With USB connected, Volume Up at start-up can open fastboot
-   mode instead.) Later, from a switched-off phone: press power, then hold Volume Up the same way.
-4. In recovery: *Factory reset → Format data / factory reset*, then *Apply update → Apply from ADB*, and on the PC:
-   `adb sideload lineage-24.0-YYYYMMDD-UNOFFICIAL-z3.zip`
-5. *Reboot system now*. The first boot takes a few minutes.
+**This erases your data.** Back up first. Follow these steps if you are coming from stock, LineageOS 18.1 or another ROM. These files are for the Xperia Z3 D6603 and D6653 only. Do not use them on the Z3 Compact or Z3 Dual.
 
-Updates: *Settings → System → Updater*, or `adb sideload` a newer zip from recovery (data is kept).
+- Start with Sony firmware **23.5.A.1.291** already installed before leaving stock. The ROM relies on the modem and bootloader from that firmware.
+- You need an unlocked bootloader. Unlocking wipes the phone and can permanently remove Sony DRM keys. Read [Sony’s bootloader guidance](https://opendevices.sony.net/aosp-on-xperia-open-devices/get-started/unlock-bootloader) before unlocking.
+- Install Android platform-tools on your computer. Charge the phone before starting.
+
+1. From the [20 December release](https://github.com/outhud/lineage-z3/releases/tag/lineage-24.0-20261220-UNOFFICIAL-z3), download the ZIP, both IMG files and the three matching `.sha256` files. Verify each checksum. Open a terminal in the download folder.
+2. With the phone off, hold **Volume Up** while connecting USB to enter fastboot. Check that `fastboot devices` shows your Z3. Run each command separately and stop if a flash fails.
+
+```
+fastboot flash boot lineage-24.0-20261220-UNOFFICIAL-z3-boot.img
+fastboot flash FOTAKernel lineage-24.0-20261220-UNOFFICIAL-z3-recovery.img
+fastboot reboot
+```
+
+3. Immediately unplug USB. At the first vibration, **hold Volume Up** until recovery appears. To try again from power off, leave USB unplugged, press Power and hold Volume Up at the vibration.
+4. In recovery choose **Factory reset → Format data / factory reset**. When it finishes, return to the main menu. Reconnect USB, choose **Apply update → Apply from ADB**, then run this on the computer.
+
+```
+adb sideload lineage-24.0-20261220-UNOFFICIAL-z3.zip
+```
+
+5. Check that recovery reports success. Choose **Reboot system now**. The first boot takes a few minutes.
+
+## Updates
+
+For future updates, open **Settings → System → Updater**. You can also sideload a newer ZIP from this series using **Apply update → Apply from ADB**. Back up first and skip the factory reset when updating within this series.
 
 ## Reporting bugs
-This is not an official LineageOS build: please don't report its bugs to LineageOS. Open an
-[issue](../../issues) or post in the XDA thread, with the build date, what you did, and logs
-(`adb logcat -b all -d > logcat.txt`, `adb bugreport`).
+Please report issues with this unofficial build in the XDA thread or open a [GitHub issue](../../issues).
+Include your model, build date, steps to reproduce and the relevant log excerpt. Remove personal information before sharing logs. Keep full bug reports private.
 
 ## Sources
 | What | Where |
